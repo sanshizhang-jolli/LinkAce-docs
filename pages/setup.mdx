@@ -1,0 +1,57 @@
+# Setup Guide
+
+LinkAce provides multiple ways of installing it on your server. Choose the method that best fits your environment.
+
+## Installation Methods
+
+### Docker (Recommended)
+
+The easiest way to get started with LinkAce is using Docker. This method handles all dependencies automatically.
+
+[Setup with Docker](https://www.linkace.org/docs/v2/setup/setup-with-docker/)
+
+### Without Docker (PHP)
+
+If you prefer a traditional PHP installation without Docker:
+
+[Setup without Docker](https://www.linkace.org/docs/v2/setup/setup-with-php/)
+
+### One-Click Cloud Deployment
+
+Deploy LinkAce to the cloud with a single click:
+
+[One-Click Deployment to the Cloud](https://www.linkace.org/docs/v2/setup/one-click-deploy/)
+
+### Kubernetes (Beta)
+
+For container orchestration environments:
+
+[Setup with Kubernetes](https://www.linkace.org/docs/v2/setup/setup-to-k8s/)
+
+### Managed Hosting
+
+Don't want to manage the server yourself?
+
+[Official Managed Hosting](https://hosting.linkace.org) _(Beta Waitlist)_
+
+## Upgrading from v1
+
+LinkAce 2.0 was released with significant improvements. If you are still using LinkAce 1 and want to upgrade to version 2, please read the [upgrade guide](https://www.linkace.org/docs/v2/upgrade/from-v1/).
+
+## Requirements
+
+- A server running Linux (recommended) or Windows
+- Docker (if using the Docker installation method)
+- PHP 8.2+ (if using the non-Docker installation method)
+- PostgreSQL or MySQL database
+- An internet connection for link archiving features
+
+## Configuration
+
+After installation, you can configure LinkAce through the web interface settings panel. Key configuration options include:
+
+- **Wayback Machine integration** — Automatically archive saved links via the Internet Archive
+- **Link monitoring** — Get notified when links become unavailable
+- **User management** — Add multiple users and configure sharing permissions
+- **OAuth/OIDC** — Configure Single Sign-On for your organization
+- **S3 backups** — Set up automated database and application backups

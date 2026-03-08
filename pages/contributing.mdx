@@ -1,0 +1,74 @@
+# Contributing
+
+If you want to contribute to the project please open an [issue](https://github.com/Kovah/LinkAce/issues) first and
+describe what you want to do or what your idea is. Maybe there already is an existing issue for your or a very similar
+topic.
+
+Contributions for features that may not fit into the application may be declined, so please make sure to talk before
+starting to code.
+
+## Contribution Guidelines
+
+- LinkAce uses two primary branches for the different major versions: `1.x` and `2.x`
+- Those two branches hold the latest nightly (i.e. possibly unstable) code for the respective version. The latest stable version is accessible through the releases section and the corresponding tag.
+- Use the appropriate branch as a starting point for your contribution. Then open a pull request with your changes.
+- Reference the issue number in your commits please.
+- When opening a pull request, link to your issue and describe what you did to solve the problem.
+
+## Translations
+
+Translations are managed via our [Crowdin project](https://crowdin.com/project/linkace).
+Please do not create pull requests for any language files, but submit your suggestions via Crowdin.
+
+## Development
+
+### Minimum Requirements
+
+- [Docker](https://www.docker.com/products/docker-desktop) or [Podman](https://podman.io/docs/installation), _or_ a [currently-supported PHP version](https://www.php.net/supported-versions.php)
+- [Node](https://nodejs.org/en/) (currently 22 LTS)
+
+### Basic Setup
+
+Clone the repository and run the following commands to start the Docker container system:
+
+```bash
+cp .env.dev .env
+docker compose up -d --build
+```
+
+Install all dependencies from inside the PHP container:
+
+```bash
+docker compose exec -it php composer install
+docker compose exec -it php php artisan key:generate
+```
+
+Compile all assets:
+
+```bash
+npm install
+npm run dev
+```
+
+### Working with Artisan
+
+Use the Artisan command line tool in the PHP container:
+
+```bash
+docker compose exec -it php php artisan migrate
+```
+
+### Registering a New User
+
+```bash
+docker compose exec -it php php artisan registeruser [user name] [user email]
+```
+
+## Tests
+
+Run existing tests with:
+
+```bash
+docker compose exec -it php composer run lint
+docker compose exec -it php composer run test
+```
